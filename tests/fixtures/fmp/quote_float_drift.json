@@ -1,0 +1,8 @@
+{
+  "symbol": "AAPL",
+  "price": 195.50,
+  "volume": 45873210.5,
+  "market_cap": 300000000000,
+  "timestamp": "2026-08-15T20:00:00Z",
+  "source_note": "FMP API returned float for volume field"
+}

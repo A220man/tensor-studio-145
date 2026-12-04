@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FMP Quote v1 Contract",
+  "type": "object",
+  "version": "1.0",
+  "endpoint": "quote",
+  "required_fields": ["symbol", "price", "volume", "market_cap"],
+  "optional_fields": ["timestamp", "day_low", "day_high", "previous_close"],
+  "fields": {
+    "symbol": {
+      "type": "string",
+      "description": "Trading symbol",
+      "nullable": false
+    },
+    "price": {
+      "type": "number",
+      "description": "Current price",
+      "nullable": false
+    },
+    "volume": {
+      "type": ["int", "float"],
+      "description": "Trading volume",
+      "nullable": false
+    },
+    "market_cap": {
+      "type": "number",
+      "description": "Market capitalization",
+      "nullable": true
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Quote timestamp",
+      "nullable": true
+    },
+    "day_low": {
+      "type": "number",
+      "description": "Day's low price",
+      "nullable": true
+    },
+    "day_high": {
+      "type": "number",
+      "description": "Day's high price",
+      "nullable": true
+    },
+    "previous_close": {
+      "type": "number",
+      "description": "Previous close price",
+      "nullable": true
+    }
+  },
+  "tier_differences": {
+    "free": ["price", "volume", "timestamp"],
+    "paid": ["market_cap", "day_low", "day_high", "previous_close"]
+  }
+}

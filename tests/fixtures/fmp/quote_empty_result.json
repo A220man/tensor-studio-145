@@ -1,0 +1,7 @@
+{
+  "status": "empty",
+  "reason": "market_holiday",
+  "symbol": "AAPL",
+  "message": "No trading data available - market holiday",
+  "timestamp": "2026-07-04T00:00:00Z"
+}

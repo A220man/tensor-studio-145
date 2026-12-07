@@ -91,3 +91,19 @@ def test_float_drift_fixture_has_float_volume():
     assert "volume" in data, "Float drift fixture must have volume field"
     assert isinstance(data["volume"], float), \
         f"volume must be float type, got {type(data['volume']).__name__}: {data['volume']}"
+
+def test_required_fields_have_type_declarations():
+    """Verify all required fields have type declarations in the contract."""
+    contract_path = CONTRACTS_DIR / "quote.v1.json"
+    with open(contract_path) as f:
+        contract = json.load(f)
+    
+    fields = contract.get("fields", {})
+    required = set(contract.get("required_fields", []))
+    
+    for field_name in required:
+        field_def = fields.get(field_name, {})
+        # Check for "type" (singular) or "types" (list) key
+        has_type = "type" in field_def or "types" in field_def
+        assert has_type, \
+            f"Required field '{field_name}' missing type declaration in contract fields"

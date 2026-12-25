@@ -169,10 +169,14 @@ def analyze_earnings_trades(quote_data: list, symbol: str = None) -> dict:
                 }
             })
 
+    # Separate candidates from contract violations
+    candidates = [r for r in results if r["status"] == "candidate"]
+    contract_violations = [r for r in results if r["status"] == "contract_violation"]
+
     return {
         "symbol": symbol or "all",
-        "candidates": results,
-        "contract_violations": [r for r in results if r["status"] == "contract_violation"],
+        "candidates": candidates,
+        "contract_violations": contract_violations,
         "total_analyzed": len(quote_data),
     }
 

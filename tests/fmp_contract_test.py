@@ -52,6 +52,20 @@ def test_quote_contract_has_volume_field():
         "Volume field must not be nullable per contract"
 
 
+
+def test_contract_has_owner_field():
+    """Verify quote contract has owner field."""
+    contract_path = CONTRACTS_DIR / "quote.v1.json"
+    with open(contract_path) as f:
+        contract = json.load(f)
+    
+    fields = contract.get("fields", {})
+    assert "owner" in fields, "Quote contract must have an owner field"
+    owner_def = fields["owner"]
+    assert owner_def.get("type") == "string", f"Owner field type must be string, got {owner_def.get('type')}"
+    assert not owner_def.get("nullable", False), "Owner field must not be nullable"
+    assert "description" in owner_def, "Owner field must have description"
+
 def test_contract_required_fields_present():
     """Verify all required fields are present in contract."""
     contract_path = CONTRACTS_DIR / "quote.v1.json"

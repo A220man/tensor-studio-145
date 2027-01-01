@@ -4,8 +4,18 @@
   "type": "object",
   "version": "1.0",
   "endpoint": "quote",
-  "required_fields": ["symbol", "price", "volume", "market_cap"],
-  "optional_fields": ["timestamp", "day_low", "day_high", "previous_close"],
+  "required_fields": [
+    "symbol",
+    "price",
+    "volume",
+    "market_cap"
+  ],
+  "optional_fields": [
+    "timestamp",
+    "day_low",
+    "day_high",
+    "previous_close"
+  ],
   "fields": {
     "symbol": {
       "type": "string",
@@ -18,7 +28,10 @@
       "nullable": false
     },
     "volume": {
-      "type": ["int", "float"],
+      "type": [
+        "int",
+        "float"
+      ],
       "description": "Trading volume",
       "nullable": false
     },
@@ -47,10 +60,24 @@
       "type": "number",
       "description": "Previous close price",
       "nullable": true
+    },
+    "owner": {
+      "type": "string",
+      "description": "Contract owner identifier, e.g. provider name or skill identifier",
+      "nullable": false
     }
   },
   "tier_differences": {
-    "free": ["price", "volume", "timestamp"],
-    "paid": ["market_cap", "day_low", "day_high", "previous_close"]
+    "free": [
+      "price",
+      "volume",
+      "timestamp"
+    ],
+    "paid": [
+      "market_cap",
+      "day_low",
+      "day_high",
+      "previous_close"
+    ]
   }
 }
